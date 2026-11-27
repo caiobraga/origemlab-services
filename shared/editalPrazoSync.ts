@@ -118,8 +118,9 @@ function parseLatestDateFromText(text: string): Date | null {
   };
 
   for (const m of s.match(/\d{4}-\d{2}-\d{2}/g) || []) pushIf(m);
-  for (const m of s.match(/\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{4}/g) || []) pushIf(m);
-  for (const m of s.match(/\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2}\b/g) || []) pushIf(m);
+  // Lookbehind: sem ele, "23-10-31" casava dentro de "2023-10-31" e virava 23/10/2031.
+  for (const m of s.match(/(?<![\d\/\-.])\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{4}/g) || []) pushIf(m);
+  for (const m of s.match(/(?<![\d\/\-.])\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2}\b/g) || []) pushIf(m);
   for (const m of s.match(/\b\d{1,2}\s+de\s+[A-Za-zÀ-ÿçÇ]+\s+de\s+\d{4}\b/gi) || []) pushIf(m);
   for (const m of s.match(/\b\d{1,2}\s+[A-Za-zÀ-ÿçÇ]+\s+\d{4}\b/gi) || []) pushIf(m);
 
