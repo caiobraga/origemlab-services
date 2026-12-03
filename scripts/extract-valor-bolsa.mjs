@@ -33,9 +33,9 @@ loadEnvFile(envFile);
 const WRITE = process.argv.includes("--write");
 const outIdx = process.argv.indexOf("--out");
 const OUT = outIdx > -1 ? process.argv[outIdx + 1] : null;
-const MODEL = process.env.OPENROUTER_CHAT_MODEL || "google/gemini-2.5-flash";
+const MODEL = process.env.OPENROUTER_CHAT_MODEL || "google/gemini-3.5-flash-lite";
 const CONCURRENCY = Number(process.env.VALOR_BOLSA_CONCURRENCY || "4");
-const PRICE_IN = 0.3 / 1e6; // US$ por token de entrada (gemini-2.5-flash)
+const PRICE_IN = 0.3 / 1e6; // US$ por token de entrada (gemini-3.5-flash-lite)
 const PRICE_OUT = 2.5 / 1e6; // US$ por token de saída
 
 const SB_URL = (process.env.SUPABASE_URL || "").replace(/\/$/, "");

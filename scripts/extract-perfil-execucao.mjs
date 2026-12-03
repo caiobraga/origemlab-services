@@ -56,9 +56,9 @@ const IDS = IDS_ARG
         .filter(Boolean),
     )
   : null;
-const MODEL = process.env.PERFIL_EXECUCAO_MODEL || "google/gemini-2.5-flash";
+const MODEL = process.env.PERFIL_EXECUCAO_MODEL || "google/gemini-3.5-flash-lite";
 const CONCURRENCY = Number(process.env.PERFIL_EXECUCAO_CONCURRENCY || "4");
-const PRICE_IN = 0.3 / 1e6; // US$ por token de entrada (gemini-2.5-flash)
+const PRICE_IN = 0.3 / 1e6; // US$ por token de entrada (gemini-3.5-flash-lite)
 const PRICE_OUT = 2.5 / 1e6; // US$ por token de saída
 
 const SB_URL = (process.env.SUPABASE_URL || "").replace(/\/$/, "");

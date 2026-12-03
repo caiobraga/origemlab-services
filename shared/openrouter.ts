@@ -4,7 +4,7 @@
  */
 
 export const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
-export const DEFAULT_CHAT_MODEL = "google/gemini-2.5-flash";
+export const DEFAULT_CHAT_MODEL = "google/gemini-3.5-flash-lite";
 /** Native 1024-d multilingual embeddings — matches documents.embedding vector(1024). */
 export const DEFAULT_EMBED_MODEL = "baai/bge-m3";
 export const DEFAULT_EMBED_DIMENSIONS = 1024;
