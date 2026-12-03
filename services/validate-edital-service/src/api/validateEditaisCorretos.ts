@@ -1213,14 +1213,15 @@ export async function runValidateBatch(): Promise<{ hadWork: boolean }> {
 
   for (let offset = 0; seen < totalLimit; offset += batchSize) {
     const remainingQuota = Number.isFinite(totalLimit) ? Math.max(0, totalLimit - seen) : batchSize;
-    const pageLimit = Math.min(batchSize, remainingQuota || batchSize);
 
+    // Página sempre cheia (batchSize): o limite vale para os editais validados, não para as linhas
+    // lidas. Buscar só `remainingQuota` linhas e avançar `batchSize` pulava quase toda a fila.
     const { data: pageData, error } = await supabase
       .from("editais")
       .select(selectCols)
       .not("informacoes_processadas_em", "is", null)
       .order("informacoes_processadas_em", { ascending: false })
-      .range(offset, offset + pageLimit - 1);
+      .range(offset, offset + batchSize - 1);
     if (error) throw new Error(`Erro ao buscar editais: ${error.message}`);
 
     const page = ((pageData ?? []) as EditalRow[]).filter(
